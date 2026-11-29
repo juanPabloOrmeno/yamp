@@ -56,11 +56,11 @@ async function main() {
   await fs.mkdir(bin, { recursive: true });
   console.log('Empaquetando mpv y sus bibliotecas…');
   await bundle(executable('mpv'), 'mpv');
-  const version = '2026.10.21';
+  const version = '2026.11.23';
   const response = await fetch(`https://github.com/yt-dlp/yt-dlp/releases/download/${version}/yt-dlp_macos`);
   if (!response.ok) throw new Error(`Descarga yt-dlp: ${response.status}`);
   const bytes = Buffer.from(await response.arrayBuffer());
-  if (createHash('sha256').update(bytes).digest('hex') !== '7a6fe71d7d680f1fb0ac18d4949873d77db2859e90017c0f44bd94b23be4ee40') throw new Error('Checksum de yt-dlp inválido.');
+  if (createHash('sha256').update(bytes).digest('hex') !== '57654854886d0398a798895aadf5173e2749fbb5e249b9f3728022ab376e11fb') throw new Error('Checksum de yt-dlp inválido.');
   await fs.writeFile(path.join(bin, 'yt-dlp'), bytes, { mode: 0o755 });
   run(path.join(bin, 'mpv'), ['--version']);
   run(path.join(bin, 'yt-dlp'), ['--version']);
